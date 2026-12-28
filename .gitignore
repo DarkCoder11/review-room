@@ -1,0 +1,13 @@
+node_modules
+.next
+coverage
+.env*
+!.env.example
+next-env.d.ts
+*.tsbuildinfo
+.DS_Store
+graphify-out
+
+# Private: this repository will be public
+CLAUDE.local.md
+.claude

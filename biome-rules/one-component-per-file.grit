@@ -1,0 +1,21 @@
+language js
+
+// A component is a capitalized constant that holds an arrow function with
+// markup in it, also inside memo().
+pattern component($name) {
+  JsVariableDeclarator(id=$name, initializer=$value) where {
+    $name <: r"^[A-Z].*[a-z].*$|^[A-Z]$",
+    $value <: contains JsArrowFunctionExpression() as $render where {
+      $render <: contains or {
+        JsxElement(),
+        JsxSelfClosingElement(),
+        JsxFragment()
+      }
+    }
+  }
+}
+
+component(name=$name) where {
+  $program <: contains component(name=$other) where { ! $other <: $name },
+  register_diagnostic(span=$name, message="Move this component to its own file.")
+}
